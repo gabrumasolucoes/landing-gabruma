@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA SDR - Inteligência Artificial para Vendas</title>
+  <link rel="icon" type="image/png" href="https://i.imgur.com/x1OdMwT.png">
+  <link rel="apple-touch-icon" href="https://i.imgur.com/x1OdMwT.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        
+        .tech-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+        }
+        
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+        
+        .pulse-glow {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #3b82f6;
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        /* WhatsApp Button Styles */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+            text-decoration: none;
+            display: block;
+            width: 65px;
+            height: 65px;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .whatsapp-button {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .whatsapp-float:hover .whatsapp-button {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+        }
+        
+        .whatsapp-pulse {
+            position: absolute;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: rgba(37, 211, 102, 0.3);
+            animation: pulse-ring 1.5s ease-out infinite;
+            top: 0;
+            left: 0;
+        }
+        
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            color: #333;
+            padding: 10px 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            white-space: nowrap;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+        }
+        
+        .whatsapp-tooltip::after {
+            content: '';
+            position: absolute;
+            right: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid white;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+        }
+        
+        .arrow-icon {
+            width: 40px;
+            height: 40px;
+        }
+        
+        /* Mobile hero title optimization */
+        @media (max-width: 767px) {
+            #hero-headline {
+                font-size: 2rem !important;
+                line-height: 1.2 !important;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full w-full smooth-scroll">
+  <div class="w-full h-full overflow-auto"><!-- WhatsApp Floating Button --> <a id="whatsapp-link" href="https://wa.me/5543996368352?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20a%20IA%20SDR" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
+    <div class="whatsapp-pulse"></div>
+    <div class="whatsapp-button">
+     <svg width="35" height="35" viewbox="0 0 32 32" fill="none"><path d="M16 0C7.164 0 0 7.164 0 16C0 18.777 0.722 21.389 1.975 23.661L0.086 31.044L7.745 29.191C9.933 30.319 12.394 30.937 15 30.937C23.836 30.937 31 23.773 31 14.937C31 6.101 23.836 0 16 0ZM16 28.312C13.664 28.312 11.433 27.694 9.495 26.566L9.08 26.316L3.933 27.628L5.277 22.628L4.995 22.191C3.745 20.152 3.062 17.816 3.062 15.375C3.062 8.852 8.477 3.437 15 3.437C21.523 3.437 26.938 8.852 26.938 15.375C26.938 21.898 21.523 28.312 16 28.312Z" fill="white" /> <path d="M12.5 9.5C12.1 8.8 11.7 8.8 11.3 8.8C11 8.8 10.6 8.8 10.2 8.8C9.8 8.8 9.2 9 8.7 9.5C8.2 10 7 11.2 7 13.6C7 16 8.7 18.3 9 18.7C9.3 19.1 12.5 24.4 17.5 26.4C21.6 28.1 22.5 27.7 23.4 27.6C24.3 27.5 26.3 26.4 26.7 25.3C27.1 24.2 27.1 23.3 27 23.1C26.9 22.9 26.5 22.8 25.9 22.5C25.3 22.2 22.9 21 22.5 20.9C22.1 20.8 21.7 20.7 21.3 21.3C20.9 21.9 20 23.1 19.6 23.5C19.2 23.9 18.8 23.9 18.2 23.7C17.6 23.4 15.7 22.8 13.4 20.8C11.6 19.3 10.4 17.4 10 16.8C9.6 16.2 10 15.8 10.3 15.5C10.6 15.2 10.9 14.7 11.2 14.3C11.5 13.9 11.6 13.6 11.7 13.2C11.8 12.8 11.7 12.4 11.6 12.1C11.4 11.8 10.3 9.4 9.9 8.5C9.6 7.7 9.2 7.8 8.9 7.8C8.6 7.8 8.2 7.8 7.8 7.8C7.4 7.8 6.8 7.9 6.3 8.4C5.8 8.9 4.5 10.1 4.5 12.5C4.5 14.9 6.3 17.2 6.6 17.6C6.9 18 10.4 23.5 15.7 25.6C21 27.7 21 26.9 22 26.8C23 26.7 25.1 25.6 25.5 24.5C25.9 23.4 25.9 22.5 25.8 22.3C25.7 22.1 25.3 22 24.7 21.7C24.1 21.4 21.7 20.2 21.3 20.1C20.9 20 20.5 19.9 20.1 20.5C19.7 21.1 18.8 22.3 18.4 22.7C18 23.1 17.6 23.1 17 22.9C16.4 22.6 14.5 22 12.2 20C10.4 18.5 9.2 16.6 8.8 16C8.4 15.4 8.8 15 9.1 14.7C9.4 14.4 9.7 13.9 10 13.5C10.3 13.1 10.4 12.8 10.5 12.4C10.6 12 10.5 11.6 10.4 11.3C10.3 11 9.2 8.6 8.8 7.7" fill="white" />
+     </svg>
+    </div>
+    <div class="whatsapp-tooltip">
+     Fale conosco no WhatsApp!
+    </div></a> <!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 border-b border-cyan-900/30 backdrop-blur-sm" style="background-color: #0f172a;">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+     <div class="flex justify-between items-center">
+      <div class="flex items-center"><img src="https://i.imgur.com/x1OdMwT.png" alt="Logo" class="w-32 h-32 object-cover" onerror="this.style.display='none'; this.alt='Logo failed to load';">
+      </div>
+      <div class="hidden md:flex space-x-8"><a href="#home" class="nav-link text-gray-300 font-medium">Início</a> <a href="#tecnologia" class="nav-link text-gray-300 font-medium">Tecnologia</a> <a href="#funcionalidades" class="nav-link text-gray-300 font-medium">Funcionalidades</a> <a href="#beneficios" class="nav-link text-gray-300 font-medium">Benefícios</a> <a href="#depoimentos" class="nav-link text-gray-300 font-medium">Casos de Sucesso</a> <a href="#contato" class="nav-link text-gray-300 font-medium">Contato</a>
+      </div><button id="mobile-menu-btn" class="md:hidden text-white">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 space-y-3"><a href="#home" class="block nav-link text-gray-300 font-medium">Início</a> <a href="#tecnologia" class="block nav-link text-gray-300 font-medium">Tecnologia</a> <a href="#funcionalidades" class="block nav-link text-gray-300 font-medium">Funcionalidades</a> <a href="#beneficios" class="block nav-link text-gray-300 font-medium">Benefícios</a> <a href="#depoimentos" class="block nav-link text-gray-300 font-medium">Casos de Sucesso</a> <a href="#contato" class="block nav-link text-gray-300 font-medium">Contato</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="gradient-bg tech-pattern grid-pattern pt-44 pb-20 px-6">
+    <div class="max-w-7xl mx-auto text-center">
+     <div class="mb-8"><span class="inline-block px-4 py-2 bg-cyan-900/30 border border-cyan-500/30 rounded-full text-cyan-400 text-sm font-medium flex items-center justify-center gap-2 max-w-fit mx-auto">
+       <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+       </svg> Operação 24/7 com IA </span>
+     </div>
+     <h1 id="hero-headline" class="text-3xl md:text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">Revolucione seu Atendimento<br>
+      com Inteligência Artificial</h1>
+     <p id="hero-subheadline" class="text-lg md:text-xl lg:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto px-4">Qualificação automatizada e conversão 24/7 com a mais avançada tecnologia de IA</p><button id="hero-cta-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-lg text-lg glow-effect transition-all duration-300 hover:scale-105"> Agende uma Demonstração → </button> <!-- Futuristic Robot Visual -->
+     <div class="mt-16 relative"><!-- Animated background effects -->
+      <div class="absolute inset-0 flex items-center justify-center">
+       <div class="w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pulse-glow"></div>
+       <div class="absolute w-80 h-80 bg-cyan-500/10 rounded-full blur-2xl pulse-glow" style="animation-delay: 1s;"></div>
+      </div>
+      <svg class="w-full max-w-4xl mx-auto relative" viewbox="0 0 900 500" fill="none"><defs><!-- Gradients for futuristic look -->
+        <lineargradient id="robotGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+         <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+         <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+        </lineargradient>
+        <lineargradient id="glowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" style="stop-color:#22d3ee;stop-opacity:1" />
+         <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+        </lineargradient>
+        <lineargradient id="visorGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+         <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.3" />
+         <stop offset="50%" style="stop-color:#22d3ee;stop-opacity:0.8" />
+         <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:0.3" />
+        </lineargradient> <!-- Filters for glow effects -->
+        <filter id="glow">
+         <fegaussianblur stddeviation="4" result="coloredBlur" />
+         <femerge>
+          <femergenode in="coloredBlur" />
+          <femergenode in="SourceGraphic" />
+         </femerge>
+        </filter>
+       </defs> <!-- Holographic circles background --> <circle cx="450" cy="250" r="220" stroke="#3b82f6" stroke-width="1" fill="none" opacity="0.2">
+        <animate attributename="r" values="220;230;220" dur="4s" repeatcount="indefinite" />
+       </circle> <circle cx="450" cy="250" r="190" stroke="#22d3ee" stroke-width="1" fill="none" opacity="0.3">
+        <animate attributename="r" values="190;200;190" dur="3s" repeatcount="indefinite" />
+       </circle> <!-- Main robot head/helmet --> <ellipse cx="450" cy="180" rx="110" ry="100" fill="url(#robotGradient)" opacity="0.95" /> <!-- Helmet details --> <path d="M 360 180 Q 360 130 450 120 Q 540 130 540 180" stroke="#22d3ee" stroke-width="3" fill="none" opacity="0.6" /> <path d="M 370 190 Q 370 150 450 140 Q 530 150 530 190" stroke="#60a5fa" stroke-width="2" fill="none" opacity="0.4" /> <!-- Futuristic visor/eye display --> <ellipse cx="450" cy="175" rx="85" ry="35" fill="url(#visorGradient)" filter="url(#glow)">
+        <animate attributename="opacity" values="0.8;1;0.8" dur="2s" repeatcount="indefinite" />
+       </ellipse> <!-- Scanning line effect --> <rect x="365" y="175" width="170" height="2" fill="#22d3ee" opacity="0.8">
+        <animate attributename="y" values="160;190;160" dur="3s" repeatcount="indefinite" />
+        <animate attributename="opacity" values="0.3;1;0.3" dur="3s" repeatcount="indefinite" />
+       </rect> <!-- Digital eyes/sensors --> <circle cx="410" cy="175" r="8" fill="#22d3ee" opacity="0.9">
+        <animate attributename="r" values="8;10;8" dur="1.5s" repeatcount="indefinite" />
+       </circle> <circle cx="490" cy="175" r="8" fill="#22d3ee" opacity="0.9">
+        <animate attributename="r" values="8;10;8" dur="1.5s" repeatcount="indefinite" />
+       </circle> <!-- Hexagonal patterns on head --> <polygon points="390,160 395,157 400,160 400,166 395,169 390,166" stroke="#22d3ee" stroke-width="1" fill="none" opacity="0.5" /> <polygon points="500,160 505,157 510,160 510,166 505,169 500,166" stroke="#22d3ee" stroke-width="1" fill="none" opacity="0.5" /> <!-- Holographic headset/communication device --> <path d="M 340 175 Q 320 175 310 155 L 305 145" stroke="#22d3ee" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8" /> <path d="M 560 175 Q 580 175 590 155 L 595 145" stroke="#22d3ee" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8" /> <!-- Ear/speaker units with glow --> <ellipse cx="310" cy="175" rx="18" ry="25" fill="url(#glowGradient)" filter="url(#glow)" /> <ellipse cx="590" cy="175" rx="18" ry="25" fill="url(#glowGradient)" filter="url(#glow)" /> <!-- Pulsing indicators on ears --> <circle cx="310" cy="175" r="6" fill="#22d3ee">
+        <animate attributename="opacity" values="0.3;1;0.3" dur="1s" repeatcount="indefinite" />
+       </circle> <circle cx="590" cy="175" r="6" fill="#22d3ee">
+        <animate attributename="opacity" values="1;0.3;1" dur="1s" repeatcount="indefinite" />
+       </circle> <!-- Neck/connection --> <rect x="430" y="270" width="40" height="30" rx="8" fill="url(#robotGradient)" opacity="0.8" /> <!-- Shoulder/body structure --> <path d="M 350 300 L 370 290 L 430 290 L 470 290 L 530 290 L 550 300 L 550 360 L 350 360 Z" fill="url(#robotGradient)" opacity="0.9" /> <!-- Chest plate with hexagonal core --> <polygon points="450,310 470,320 470,345 450,355 430,345 430,320" fill="#22d3ee" opacity="0.4" filter="url(#glow)">
+        <animate attributename="opacity" values="0.4;0.7;0.4" dur="2s" repeatcount="indefinite" />
+       </polygon> <!-- Energy core center --> <circle cx="450" cy="332" r="15" fill="#22d3ee" opacity="0.8" filter="url(#glow)">
+        <animate attributename="r" values="15;18;15" dur="2s" repeatcount="indefinite" />
+       </circle> <circle cx="450" cy="332" r="8" fill="#ffffff" opacity="0.9">
+        <animate attributename="opacity" values="0.7;1;0.7" dur="1s" repeatcount="indefinite" />
+       </circle> <!-- Circuit patterns on chest --> <line x1="430" y1="305" x2="410" y2="315" stroke="#22d3ee" stroke-width="2" opacity="0.5" /> <line x1="470" y1="305" x2="490" y2="315" stroke="#22d3ee" stroke-width="2" opacity="0.5" /> <circle cx="410" cy="315" r="3" fill="#22d3ee" opacity="0.7" /> <circle cx="490" cy="315" r="3" fill="#22d3ee" opacity="0.7" /> <!-- Status panels on shoulders --> <rect x="360" y="305" width="35" height="40" rx="5" fill="#1e40af" opacity="0.6" /> <rect x="505" y="305" width="35" height="40" rx="5" fill="#1e40af" opacity="0.6" /> <!-- LED indicators --> <circle cx="377" cy="315" r="4" fill="#10b981">
+        <animate attributename="opacity" values="1;0.3;1" dur="1.5s" repeatcount="indefinite" />
+       </circle> <circle cx="377" cy="325" r="4" fill="#10b981">
+        <animate attributename="opacity" values="0.3;1;0.3" dur="1.5s" repeatcount="indefinite" />
+       </circle> <circle cx="377" cy="335" r="4" fill="#10b981">
+        <animate attributename="opacity" values="1;0.3;1" dur="1.5s" repeatcount="indefinite" />
+       </circle> <circle cx="522" cy="315" r="4" fill="#10b981">
+        <animate attributename="opacity" values="0.3;1;0.3" dur="1.5s" repeatcount="indefinite" />
+       </circle> <circle cx="522" cy="325" r="4" fill="#10b981">
+        <animate attributename="opacity" values="1;0.3;1" dur="1.5s" repeatcount="indefinite" />
+       </circle> <circle cx="522" cy="335" r="4" fill="#10b981">
+        <animate attributename="opacity" values="0.3;1;0.3" dur="1.5s" repeatcount="indefinite" />
+       </circle> <!-- Holographic data streams --> <g opacity="0.6"><!-- Left data stream -->
+        <path d="M 200 150 L 280 165" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,5" opacity="0.7">
+         <animate attributename="stroke-dashoffset" values="0;10;0" dur="2s" repeatcount="indefinite" />
+        </path>
+        <rect x="140" y="120" width="100" height="65" rx="10" fill="#3b82f6" opacity="0.3" stroke="#22d3ee" stroke-width="2" />
+        <line x1="155" y1="135" x2="215" y2="135" stroke="#22d3ee" stroke-width="2" />
+        <line x1="155" y1="148" x2="200" y2="148" stroke="#22d3ee" stroke-width="2" />
+        <line x1="155" y1="161" x2="210" y2="161" stroke="#22d3ee" stroke-width="2" />
+        <circle cx="160" cy="170" r="3" fill="#22d3ee">
+         <animate attributename="opacity" values="0.5;1;0.5" dur="1s" repeatcount="indefinite" />
+        </circle> <!-- Right data stream -->
+        <path d="M 700 150 L 620 165" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,5" opacity="0.7">
+         <animate attributename="stroke-dashoffset" values="0;10;0" dur="2s" repeatcount="indefinite" />
+        </path>
+        <rect x="660" y="120" width="100" height="65" rx="10" fill="#3b82f6" opacity="0.3" stroke="#22d3ee" stroke-width="2" />
+        <line x1="675" y1="135" x2="735" y2="135" stroke="#22d3ee" stroke-width="2" />
+        <line x1="675" y1="148" x2="720" y2="148" stroke="#22d3ee" stroke-width="2" />
+        <line x1="675" y1="161" x2="730" y2="161" stroke="#22d3ee" stroke-width="2" />
+        <circle cx="740" cy="170" r="3" fill="#22d3ee">
+         <animate attributename="opacity" values="1;0.5;1" dur="1s" repeatcount="indefinite" />
+        </circle>
+       </g> <!-- Floating holographic UI elements --> <g opacity="0.5"><!-- Top left UI -->
+        <rect x="180" y="250" width="80" height="50" rx="5" fill="none" stroke="#22d3ee" stroke-width="1" />
+        <line x1="190" y1="265" x2="220" y2="265" stroke="#22d3ee" stroke-width="2" />
+        <line x1="190" y1="275" x2="240" y2="275" stroke="#22d3ee" stroke-width="1" />
+        <line x1="190" y1="282" x2="230" y2="282" stroke="#22d3ee" stroke-width="1" /> <!-- Top right UI -->
+        <rect x="640" y="250" width="80" height="50" rx="5" fill="none" stroke="#22d3ee" stroke-width="1" />
+        <line x1="650" y1="265" x2="680" y2="265" stroke="#22d3ee" stroke-width="2" />
+        <line x1="650" y1="275" x2="700" y2="275" stroke="#22d3ee" stroke-width="1" />
+        <line x1="650" y1="282" x2="690" y2="282" stroke="#22d3ee" stroke-width="1" />
+       </g> <!-- Voice wave visualization --> <g opacity="0.4">
+        <path d="M 320 400 Q 340 380 360 400" stroke="#22d3ee" stroke-width="3" fill="none">
+         <animate attributename="d" values="M 320 400 Q 340 380 360 400;M 320 400 Q 340 420 360 400;M 320 400 Q 340 380 360 400" dur="1.5s" repeatcount="indefinite" />
+        </path>
+        <path d="M 370 400 Q 390 370 410 400" stroke="#22d3ee" stroke-width="3" fill="none">
+         <animate attributename="d" values="M 370 400 Q 390 370 410 400;M 370 400 Q 390 430 410 400;M 370 400 Q 390 370 410 400" dur="1.2s" repeatcount="indefinite" />
+        </path>
+        <path d="M 420 400 Q 440 365 460 400" stroke="#22d3ee" stroke-width="4" fill="none">
+         <animate attributename="d" values="M 420 400 Q 440 365 460 400;M 420 400 Q 440 435 460 400;M 420 400 Q 440 365 460 400" dur="1s" repeatcount="indefinite" />
+        </path>
+        <path d="M 490 400 Q 510 370 530 400" stroke="#22d3ee" stroke-width="3" fill="none">
+         <animate attributename="d" values="M 490 400 Q 510 370 530 400;M 490 400 Q 510 430 530 400;M 490 400 Q 510 370 530 400" dur="1.2s" repeatcount="indefinite" />
+        </path>
+        <path d="M 540 400 Q 560 380 580 400" stroke="#22d3ee" stroke-width="3" fill="none">
+         <animate attributename="d" values="M 540 400 Q 560 380 580 400;M 540 400 Q 560 420 580 400;M 540 400 Q 560 380 580 400" dur="1.5s" repeatcount="indefinite" />
+        </path>
+       </g> <!-- Corner frame elements --> <path d="M 250 80 L 220 80 L 220 110" stroke="#3b82f6" stroke-width="3" fill="none" opacity="0.4" /> <path d="M 650 80 L 680 80 L 680 110" stroke="#3b82f6" stroke-width="3" fill="none" opacity="0.4" /> <path d="M 250 420 L 220 420 L 220 390" stroke="#3b82f6" stroke-width="3" fill="none" opacity="0.4" /> <path d="M 650 420 L 680 420 L 680 390" stroke="#3b82f6" stroke-width="3" fill="none" opacity="0.4" />
+      </svg>
+     </div><!-- Key Benefits -->
+     <div class="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="bg-white/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-6 hover-lift">
+       <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center mb-4 mx-auto">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-2">Velocidade</h3>
+       <p class="text-gray-400">Respostas instantâneas em milissegundos</p>
+      </div>
+      <div class="bg-white/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-6 hover-lift">
+       <div class="w-12 h-12 bg-gradient-to-br from-red-400 to-pink-500 rounded-lg flex items-center justify-center mb-4 mx-auto">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-2">Precisão</h3>
+       <p class="text-gray-400">Qualificação inteligente de leads</p>
+      </div>
+      <div class="bg-white/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-6 hover-lift">
+       <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-lg flex items-center justify-center mb-4 mx-auto">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-2">24/7</h3>
+       <p class="text-gray-400">Operação contínua sem interrupções</p>
+      </div>
+      <div class="bg-white/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-6 hover-lift">
+       <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center mb-4 mx-auto">
+        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-2">Escala</h3>
+       <p class="text-gray-400">Atenda milhares simultaneamente</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Tecnologia Section -->
+   <section id="tecnologia" class="bg-gradient-to-br from-slate-50 to-blue-50 py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-16"><span class="text-blue-600 font-semibold text-sm uppercase tracking-wide">Tecnologia</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2">IA de Última Geração</h2>
+      <p class="text-xl text-gray-700 mt-4 max-w-2xl mx-auto">Combinamos Machine Learning, NLP e automação inteligente para criar o SDR mais eficiente do mercado</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8 mb-16">
+      <div class="bg-white rounded-2xl p-8 border-2 border-blue-100 shadow-xl hover-lift">
+       <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">Machine Learning</h3>
+       <p class="text-gray-600 text-base leading-relaxed">Algoritmos que aprendem continuamente com cada interação, melhorando a qualificação e conversão de leads</p>
+       <div class="mt-6 pt-6 border-t border-gray-200">
+        <div class="flex items-center text-blue-600 font-semibold">
+         <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+         </svg><span>Melhoria contínua</span>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl p-8 border-2 border-purple-100 shadow-xl hover-lift">
+       <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">NLP Avançado</h3>
+       <p class="text-gray-600 text-base leading-relaxed">Processamento de linguagem natural para conversas humanizadas e contextualmente relevantes</p>
+       <div class="mt-6 pt-6 border-t border-gray-200">
+        <div class="flex items-center text-purple-600 font-semibold">
+         <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+         </svg><span>Conversas naturais</span>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl p-8 border-2 border-cyan-100 shadow-xl hover-lift">
+       <div class="w-20 h-20 bg-gradient-to-br from-cyan-500 to-cyan-700 rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">Automação Total</h3>
+       <p class="text-gray-600 text-base leading-relaxed">Workflows inteligentes que executam todo o processo de SDR sem intervenção humana</p>
+       <div class="mt-6 pt-6 border-t border-gray-200">
+        <div class="flex items-center text-cyan-600 font-semibold">
+         <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+         </svg><span>Zero intervenção</span>
+        </div>
+       </div>
+      </div>
+     </div><!-- Tech Flow Diagram -->
+     <div class="bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 rounded-3xl p-8 md:p-12 shadow-2xl border border-blue-500/20">
+      <h3 class="text-3xl md:text-4xl font-bold text-white mb-12 text-center">Como Nossa IA Funciona</h3>
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+       <div class="flex-1 text-center">
+        <div class="w-24 h-24 bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl"><span class="text-white font-bold text-3xl">1</span>
+        </div>
+        <h4 class="text-white font-bold text-xl mb-3">Captura</h4>
+        <p class="text-blue-100 text-base">Identifica e coleta leads qualificados automaticamente</p>
+       </div>
+       <div class="hidden md:flex items-center justify-center">
+        <svg class="arrow-icon" viewbox="0 0 40 40" fill="none"><path d="M5 20 L30 20 M25 15 L30 20 L25 25" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+       </div>
+       <div class="flex-1 text-center">
+        <div class="w-24 h-24 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl"><span class="text-white font-bold text-3xl">2</span>
+        </div>
+        <h4 class="text-white font-bold text-xl mb-3">Análise</h4>
+        <p class="text-blue-100 text-base">Processa e qualifica com inteligência artificial</p>
+       </div>
+       <div class="hidden md:flex items-center justify-center">
+        <svg class="arrow-icon" viewbox="0 0 40 40" fill="none"><path d="M5 20 L30 20 M25 15 L30 20 L25 25" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+       </div>
+       <div class="flex-1 text-center">
+        <div class="w-24 h-24 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl"><span class="text-white font-bold text-3xl">3</span>
+        </div>
+        <h4 class="text-white font-bold text-xl mb-3">Engajamento</h4>
+        <p class="text-blue-100 text-base">Inicia conversas personalizadas e relevantes</p>
+       </div>
+       <div class="hidden md:flex items-center justify-center">
+        <svg class="arrow-icon" viewbox="0 0 40 40" fill="none"><path d="M5 20 L30 20 M25 15 L30 20 L25 25" stroke="#93C5FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+       </div>
+       <div class="flex-1 text-center">
+        <div class="w-24 h-24 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl"><span class="text-white font-bold text-3xl">4</span>
+        </div>
+        <h4 class="text-white font-bold text-xl mb-3">Conversão</h4>
+        <p class="text-blue-100 text-base">Agenda reuniões e fecha vendas com eficiência</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Funcionalidades Section -->
+   <section id="funcionalidades" class="gradient-bg py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-16"><span class="text-cyan-400 font-semibold text-sm uppercase tracking-wide">Funcionalidades</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-white mt-2">Capacidades Completas de SDR</h2>
+      <p class="text-xl text-gray-300 mt-4 max-w-2xl mx-auto">Tudo que você precisa para automatizar e escalar seu processo de vendas</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-8 hover-lift">
+       <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-3">Prospecção Inteligente</h3>
+       <p class="text-gray-400">Identifica e captura leads qualificados em múltiplos canais automaticamente</p>
+      </div>
+      <div class="bg-white/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-8 hover-lift">
+       <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-3">Qualificação Automática</h3>
+       <p class="text-gray-400">Avalia e pontua leads com base em critérios personalizados em tempo real</p>
+      </div>
+      <div class="bg-white/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-8 hover-lift">
+       <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-3">Comunicação Personalizada</h3>
+       <p class="text-gray-400">Mensagens customizadas baseadas no perfil e comportamento de cada lead</p>
+      </div>
+      <div class="bg-white/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-8 hover-lift">
+       <div class="w-14 h-14 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-3">Agendamento Inteligente</h3>
+       <p class="text-gray-400">Coordena e agenda reuniões automaticamente no melhor horário</p>
+      </div>
+      <div class="bg-white/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-8 hover-lift">
+       <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-3">Follow-ups Automáticos</h3>
+       <p class="text-gray-400">Sequências de follow-up personalizadas e timing otimizado por IA</p>
+      </div>
+      <div class="bg-white/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-8 hover-lift">
+       <div class="w-14 h-14 bg-gradient-to-br from-teal-500 to-green-600 rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-3">Análises Avançadas</h3>
+       <p class="text-gray-400">Dashboards em tempo real com métricas e insights acionáveis</p>
+      </div>
+      <div class="bg-white/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-8 hover-lift">
+       <div class="w-14 h-14 bg-gradient-to-br from-red-500 to-rose-600 rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-3">Reconhecimento de Voz</h3>
+       <p class="text-gray-400">Escuta e interpreta áudios automaticamente, respondendo com precisão</p>
+      </div>
+      <div class="bg-white/5 backdrop-blur-sm border border-blue-500/20 rounded-xl p-8 hover-lift">
+       <div class="w-14 h-14 bg-gradient-to-br from-yellow-500 to-amber-600 rounded-xl flex items-center justify-center mb-4">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-white mb-3">Leitura de Documentos</h3>
+       <p class="text-gray-400">Analisa e interpreta documentos, extraindo informações relevantes</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Benefícios Section -->
+   <section id="beneficios" class="bg-white py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-16"><span class="text-blue-600 font-semibold text-sm uppercase tracking-wide">Benefícios</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2">Resultados Tangíveis</h2>
+      <p class="text-xl text-gray-700 mt-4 max-w-2xl mx-auto">Impacto mensurável no seu funil de vendas desde o primeiro dia</p>
+     </div>
+     <div class="grid md:grid-cols-2 gap-8">
+      <div class="bg-white rounded-2xl p-8 border border-gray-200 shadow-lg">
+       <div class="flex items-start space-x-4">
+        <div class="flex-shrink-0">
+         <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center">
+          <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+         </div>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-2xl font-bold text-gray-900 mb-2">+250% Conversão</h3>
+         <p class="text-gray-600 mb-4">Aumento médio na taxa de conversão de leads em reuniões agendadas</p>
+         <div class="bg-green-50 rounded-lg p-4">
+          <div class="flex justify-between mb-2"><span class="text-sm text-gray-600">Conversão</span> <span class="text-sm font-bold text-green-600">250%</span>
+          </div>
+          <div class="w-full bg-green-200 rounded-full h-3">
+           <div class="bg-green-600 h-3 rounded-full" style="width: 85%"></div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl p-8 border border-gray-200 shadow-lg">
+       <div class="flex items-start space-x-4">
+        <div class="flex-shrink-0">
+         <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center">
+          <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-2xl font-bold text-gray-900 mb-2">-70% Custos</h3>
+         <p class="text-gray-600 mb-4">Redução no custo de aquisição de clientes (CAC) comparado a SDRs humanos</p>
+         <div class="bg-blue-50 rounded-lg p-4">
+          <div class="flex justify-between mb-2"><span class="text-sm text-gray-600">Economia</span> <span class="text-sm font-bold text-blue-600">70%</span>
+          </div>
+          <div class="w-full bg-blue-200 rounded-full h-3">
+           <div class="bg-blue-600 h-3 rounded-full" style="width: 70%"></div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl p-8 border border-gray-200 shadow-lg">
+       <div class="flex items-start space-x-4">
+        <div class="flex-shrink-0">
+         <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center">
+          <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+         </div>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-2xl font-bold text-gray-900 mb-2">10x Produtividade</h3>
+         <p class="text-gray-600 mb-4">Capacidade de atender simultaneamente milhares de leads qualificados</p>
+         <div class="bg-purple-50 rounded-lg p-4">
+          <div class="flex justify-between mb-2"><span class="text-sm text-gray-600">Produtividade</span> <span class="text-sm font-bold text-purple-600">1000%</span>
+          </div>
+          <div class="w-full bg-purple-200 rounded-full h-3">
+           <div class="bg-purple-600 h-3 rounded-full" style="width: 95%"></div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-2xl p-8 border border-gray-200 shadow-lg">
+       <div class="flex items-start space-x-4">
+        <div class="flex-shrink-0">
+         <div class="w-16 h-16 bg-cyan-100 rounded-xl flex items-center justify-center">
+          <svg class="w-8 h-8 text-cyan-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+        </div>
+        <div class="flex-1">
+         <h3 class="text-2xl font-bold text-gray-900 mb-2">24/7 Operação</h3>
+         <p class="text-gray-600 mb-4">Atendimento contínuo sem pausas, feriados ou limitações de horário</p>
+         <div class="bg-cyan-50 rounded-lg p-4">
+          <div class="flex justify-between mb-2"><span class="text-sm text-gray-600">Disponibilidade</span> <span class="text-sm font-bold text-cyan-600">100%</span>
+          </div>
+          <div class="w-full bg-cyan-200 rounded-full h-3">
+           <div class="bg-cyan-600 h-3 rounded-full" style="width: 100%"></div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Depoimentos Section -->
+   <section id="depoimentos" class="gradient-bg py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-16"><span class="text-cyan-400 font-semibold text-sm uppercase tracking-wide">Casos de Sucesso</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-white mt-2">O Que Nossos Clientes Dizem</h2>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-white/10 backdrop-blur-sm border border-blue-500/20 rounded-xl p-8 hover-lift">
+       <div class="flex items-center mb-6">
+        <div class="w-24 h-24 rounded-xl border-2 border-blue-400 shadow-lg bg-gradient-to-br from-gray-800 to-gray-900 p-3 flex items-center justify-center flex-shrink-0"><img src="https://i.imgur.com/0e8tand.png" alt="Logo Vitta Fotovoltaico" class="w-full h-full object-contain" onerror="this.style.display='none'; this.alt='Logo não disponível';">
+        </div>
+        <div class="ml-4">
+         <h4 class="text-white font-bold text-lg">Nathalia Bigelli</h4>
+         <p class="text-gray-400 text-sm">Vitta Fotovoltaico</p>
+        </div>
+       </div>
+       <div class="flex items-center text-yellow-400 mb-4 text-lg">
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg><span class="ml-2 text-gray-300 text-sm">5.0</span>
+       </div>
+       <p class="text-gray-300 leading-relaxed">"A IA revolucionou nosso atendimento de leads do tráfego pago! <span class="text-cyan-400 font-semibold">Resposta imediata 24/7</span> para todos os interessados em or  amentos fotovoltaicos. Aumentamos em <span class="text-cyan-400 font-semibold">230% a conversão de leads em propostas</span> e reduzimos drasticamente a perda de oportunidades. A agilidade no primeiro contato fez toda diferença!"</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-blue-500/20 rounded-xl p-8 hover-lift">
+       <div class="flex items-center mb-6">
+        <div class="w-24 h-24 rounded-xl border-2 border-cyan-400 shadow-lg p-3 flex items-center justify-center flex-shrink-0" style="background-color: white;"><img src="https://i.imgur.com/7PpXgst.png" alt="Logo Solar das Andorinhas" class="w-full h-full object-contain" onerror="this.style.display='none'; this.alt='Logo não disponível';">
+        </div>
+        <div class="ml-4">
+         <h4 class="text-white font-bold text-lg">Tatiane Freitas</h4>
+         <p class="text-gray-400 text-sm">Solar das Andorinhas Pousada</p>
+        </div>
+       </div>
+       <div class="flex items-center text-yellow-400 mb-4 text-lg">
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg><span class="ml-2 text-gray-300 text-sm">5.0</span>
+       </div>
+       <p class="text-gray-300 leading-relaxed">"Transformou completamente nossa operação! Gerenciamos <span class="text-cyan-400 font-semibold">mais de 200 mensagens diárias</span> sobre locações com agilidade total. Na alta temporada, quando o volume dispara, a IA garante atendimento rápido e personalizado para cada hóspede. <span class="text-cyan-400 font-semibold">Aumentamos 180% nas reservas confirmadas</span> e eliminamos a perda de clientes por demora no atendimento!"</p>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm border border-blue-500/20 rounded-xl p-8 hover-lift">
+       <div class="flex items-center mb-6">
+        <div class="w-24 h-24 rounded-xl border-2 border-purple-400 shadow-lg bg-white p-1 flex items-center justify-center flex-shrink-0"><img src="https://i.imgur.com/qUmDyGY.png" alt="Logo AgePlus" class="w-full h-full object-cover rounded-lg" onerror="this.style.display='none'; this.alt='Logo não disponível';">
+        </div>
+        <div class="ml-4">
+         <h4 class="text-white font-bold text-lg">Rogério Gomes</h4>
+         <p class="text-gray-400 text-sm">AgePlus</p>
+        </div>
+       </div>
+       <div class="flex items-center text-yellow-400 mb-4 text-lg">
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-5 h-5 fill-current" viewbox="0 0 20 20">
+         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg><span class="ml-2 text-gray-300 text-sm">5.0</span>
+       </div>
+       <p class="text-gray-300 leading-relaxed">"No varejo de produtos de limpeza, agilidade é tudo! A IA atende clientes residenciais e empresariais simultaneamente, <span class="text-cyan-400 font-semibold">tirando dúvidas sobre produtos, disponibilidade e prazos instantaneamente</span>. Melhoramos drasticamente o atendimento ao comércio local e aumentamos <span class="text-cyan-400 font-semibold">85% nas vendas recorrentes</span>. Clientes adoram a rapidez nas respostas!"</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contato Section -->
+   <section id="contato" class="bg-white py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12"><span class="text-cyan-600 font-semibold text-sm uppercase tracking-wide">Contato</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2">Vamos Conversar</h2>
+      <p class="text-xl text-gray-600 mt-4">Agende uma demonstração e veja nossa IA em ação</p>
+     </div>
+     <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 md:p-12 border border-blue-200">
+      <form id="contact-form" class="space-y-6">
+       <div><label for="name" class="block text-gray-900 font-semibold mb-2">Nome Completo</label> <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+       </div>
+       <div><label for="email" class="block text-gray-900 font-semibold mb-2">Email Profissional</label> <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+       </div>
+       <div><label for="company" class="block text-gray-900 font-semibold mb-2">Empresa</label> <input type="text" id="company" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+       </div>
+       <div><label for="message" class="block text-gray-900 font-semibold mb-2">Mensagem</label> <textarea id="message" rows="4" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+       </div><button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-lg text-lg transition-all duration-300 hover:scale-105 glow-effect"> Enviar Mensagem → </button>
+      </form>
+      <div class="mt-8 pt-8 border-t border-blue-200">
+       <div class="flex flex-col md:flex-row justify-center items-center gap-6 text-gray-700">
+        <div class="flex items-center">
+         <svg class="w-5 h-5 text-blue-600 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+         </svg><span id="footer-email">suporte@gabruma.com.br</span>
+        </div>
+        <div class="flex items-center">
+         <svg class="w-5 h-5 text-blue-600 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+         </svg><span id="footer-phone">(43) 99636-8352</span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div id="form-success" class="hidden mt-6 bg-green-100 border border-green-400 text-green-700 px-6 py-4 rounded-lg text-center flex items-center justify-center gap-2">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+      </svg> Mensagem enviada com sucesso! Entraremos em contato em breve.
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="border-t border-cyan-900/30 py-12 px-6" style="background-color: #0f172a;">
+    <div class="max-w-7xl mx-auto">
+     <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div>
+       <div class="flex items-center mb-4"><img src="https://i.imgur.com/x1OdMwT.png" alt="Logo" class="w-28 h-28 object-contain" onerror="this.style.display='none'; this.alt='Logo failed to load';">
+       </div>
+       <p class="text-gray-400 text-sm">Revolucionando vendas com inteligência artificial</p>
+      </div>
+      <div>
+       <h4 class="text-white font-bold mb-4">Produto</h4>
+       <ul class="space-y-2 text-gray-400 text-sm">
+        <li><a href="#funcionalidades" class="hover:text-cyan-400 transition-colors">Funcionalidades</a></li>
+        <li><a href="#tecnologia" class="hover:text-cyan-400 transition-colors">Tecnologia</a></li>
+        <li><a href="#beneficios" class="hover:text-cyan-400 transition-colors">Benefícios</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="text-white font-bold mb-4">Empresa</h4>
+       <ul class="space-y-2 text-gray-400 text-sm">
+        <li><a href="#depoimentos" class="hover:text-cyan-400 transition-colors">Casos de Sucesso</a></li>
+        <li><a href="#contato" class="hover:text-cyan-400 transition-colors">Contato</a></li>
+        <li><a href="#" class="hover:text-cyan-400 transition-colors">Política de Privacidade</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="text-white font-bold mb-4">Redes Sociais</h4>
+       <div class="flex space-x-4"><a id="instagram-link" href="https://www.instagram.com/gabruma.ia" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-cyan-500 transition-colors">
+         <svg class="w-5 h-5 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+         </svg></a> <a id="facebook-link" href="https://www.facebook.com/gabruma.ia" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-cyan-500 transition-colors">
+         <svg class="w-5 h-5 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+         </svg></a>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-cyan-900/30 pt-8 text-center text-gray-400 text-sm">
+      <p>© 2025 Gabruma Inteligência Artificial. Todos os direitos reservados.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+        const defaultConfig = {
+            hero_headline: 'Revolucione seu Atendimento\ncom Inteligência Artificial',
+            hero_subheadline: 'Qualificação automatizada e conversão 24/7 com a mais avançada tecnologia de IA',
+            cta_button_text: 'Agende uma Demonstração →',
+            contact_email: 'suporte@gabruma.com.br',
+            contact_phone: '(43) 99636-8352',
+            whatsapp_number: '5543996368352',
+            whatsapp_message: 'Olá! Gostaria de saber mais sobre a IA SDR',
+            instagram_url: 'https://www.instagram.com/gabruma.ai?igsh=YmhsOTN1eHZmOXht&utm_source=qr',
+            facebook_url: 'https://www.facebook.com/share/1CGcFLNj1Y/?mibextid=wwXIfr',
+            background_color: '#0f172a',
+            surface_color: '#ffffff',
+            text_color: '#1e293b',
+            primary_action_color: '#3b82f6',
+            secondary_action_color: '#60a5fa',
+            font_family: 'Inter',
+            font_size: 16
+        };
+
+        async function onConfigChange(config) {
+            const heroHeadline = config.hero_headline || defaultConfig.hero_headline;
+            const heroSubheadline = config.hero_subheadline || defaultConfig.hero_subheadline;
+            const ctaButtonText = config.cta_button_text || defaultConfig.cta_button_text;
+            const contactEmail = config.contact_email || defaultConfig.contact_email;
+            const contactPhone = config.contact_phone || defaultConfig.contact_phone;
+            const whatsappNumber = config.whatsapp_number || defaultConfig.whatsapp_number;
+            const whatsappMessage = config.whatsapp_message || defaultConfig.whatsapp_message;
+            const instagramUrl = config.instagram_url || defaultConfig.instagram_url;
+            const facebookUrl = config.facebook_url || defaultConfig.facebook_url;
+            
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+            const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+            
+            const fontFamily = config.font_family || defaultConfig.font_family;
+            const fontSize = config.font_size || defaultConfig.font_size;
+
+            // Update text content
+            document.getElementById('hero-headline').innerHTML = heroHeadline.replace(/\n/g, '<br/>');
+            document.getElementById('hero-subheadline').textContent = heroSubheadline;
+            document.getElementById('hero-cta-btn').textContent = ctaButtonText;
+            document.getElementById('footer-email').textContent = contactEmail;
+            document.getElementById('footer-phone').textContent = contactPhone;
+
+            // Update WhatsApp link with wa.me (shorter URL format)
+            const whatsappLink = document.getElementById('whatsapp-link');
+            if (whatsappLink) {
+                const encodedMessage = encodeURIComponent(whatsappMessage);
+                whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            }
+
+            // Update social media links
+            const instagramLink = document.getElementById('instagram-link');
+            if (instagramLink) {
+                instagramLink.href = instagramUrl;
+            }
+            
+            const facebookLink = document.getElementById('facebook-link');
+            if (facebookLink) {
+                facebookLink.href = facebookUrl;
+            }
+
+            // Update colors
+            const gradientBgs = document.querySelectorAll('.gradient-bg');
+            gradientBgs.forEach(el => {
+                el.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${adjustColor(backgroundColor, 20)} 100%)`;
+            });
+
+            document.querySelectorAll('.bg-white').forEach(el => {
+                if (!el.classList.contains('bg-white/5') && !el.classList.contains('bg-white/10')) {
+                    el.style.backgroundColor = surfaceColor;
+                }
+            });
+
+            document.querySelectorAll('.text-gray-900').forEach(el => {
+                el.style.color = textColor;
+            });
+
+            document.querySelectorAll('.bg-blue-600, .bg-cyan-600').forEach(el => {
+                el.style.backgroundColor = primaryActionColor;
+            });
+
+            document.querySelectorAll('.hover\\:bg-blue-700, .hover\\:bg-cyan-700').forEach(el => {
+                el.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = adjustColor(primaryActionColor, -10);
+                });
+                el.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = primaryActionColor;
+                });
+            });
+
+            document.querySelectorAll('.text-cyan-400, .text-cyan-500, .text-cyan-600').forEach(el => {
+                el.style.color = primaryActionColor;
+            });
+
+            document.querySelectorAll('.border-cyan-500, .border-cyan-200, .border-blue-400, .border-cyan-400, .border-purple-400').forEach(el => {
+                el.style.borderColor = primaryActionColor + '80';
+            });
+
+            // Update fonts
+            const fontStack = `${fontFamily}, Inter, -apple-system, BlinkMacSystemFont, sans-serif`;
+            document.body.style.fontFamily = fontStack;
+
+            // Update font sizes proportionally with mobile check
+            const isMobile = window.innerWidth < 768;
+            
+            document.querySelectorAll('h1').forEach(el => {
+                el.style.fontSize = isMobile ? `${fontSize * 1.75}px` : `${fontSize * 3.5}px`;
+            });
+            document.querySelectorAll('h2').forEach(el => {
+                el.style.fontSize = `${fontSize * 2.5}px`;
+            });
+            document.querySelectorAll('h3').forEach(el => {
+                el.style.fontSize = `${fontSize * 1.5}px`;
+            });
+            document.querySelectorAll('h4').forEach(el => {
+                el.style.fontSize = `${fontSize * 1.25}px`;
+            });
+            document.querySelectorAll('p, span, a, button, input, textarea, label').forEach(el => {
+                if (!el.classList.contains('text-sm') && !el.classList.contains('text-xs')) {
+                    el.style.fontSize = `${fontSize}px`;
+                }
+            });
+            document.querySelectorAll('.text-sm').forEach(el => {
+                el.style.fontSize = `${fontSize * 0.875}px`;
+            });
+            document.querySelectorAll('.text-xs').forEach(el => {
+                el.style.fontSize = `${fontSize * 0.75}px`;
+            });
+        }
+
+        function adjustColor(color, amount) {
+            const num = parseInt(color.replace('#', ''), 16);
+            const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+            const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amount));
+            const b = Math.max(0, Math.min(255, (num & 0x0000FF) + amount));
+            return '#' + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            document.getElementById('form-success').classList.remove('hidden');
+            
+            // Reset form
+            this.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('form-success').classList.add('hidden');
+            }, 5000);
+        });
+
+        // CTA button scroll to contact
+        document.getElementById('hero-cta-btn').addEventListener('click', function() {
+            document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Initialize with default config
+        onConfigChange(defaultConfig);
+    </script>
+</body>
+</html>
